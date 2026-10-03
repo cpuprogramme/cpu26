@@ -60,7 +60,8 @@ xmlns="http://www.w3.org/1999/xhtml">
 		</style>
 		<script type="text/javascript"><![CDATA[
 		window.onload = function() {
-			window.location.href = 'https://cpu.pm';
+			const home = 'https://cpu.pm';
+			window.location.href = document.referrer.startsWith(home) ? 'https://cpu.pm/pages/Podcast' : home;
 
 			document.getElementById('feedurl').value = window.location.href;
 
