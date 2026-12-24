@@ -1,0 +1,9 @@
+<div class="widget">
+	<form action="/" method="get" role="search">
+	<h3><label for="q" id="search">Chercher avec un mot</label></h3>
+		<fieldset>
+			<p id="searchbox"><input maxlength="255" name="q" id="q" value="" type="search" placeholder="Développement, matériel,…" list="suggestions" autocomplete="off" /><button type="submit">ok</button></p>
+			<datalist id="suggestions" data-url="{{tpl:CPUSearchSuggestionsURL}}"></datalist>
+		</fieldset>
+	</form>
+</div>

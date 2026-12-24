@@ -162,6 +162,51 @@ function assistant() {
 	});
 }
 
+function without_accents(text) {
+	return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/’/g, '\'');
+}
+
+function suggest() {
+	const search_element = document.getElementById('q');
+	const list_element = document.getElementById('suggestions');
+	const url = list_element.dataset.url;
+	if (!url) {
+		return;
+	}
+	const letters_needed = 3;
+	let timer;
+
+	function first_letters() {
+		return without_accents(search_element.value).replace(/[^a-z0-9]+/g, '-').slice(0, letters_needed);
+	}
+
+	function to_option(name) {
+		// Chrome ne propose pas « Météo » à qui tape « meteo », sauf si le texte de l'option est sans accents
+		const typed = search_element.value.toLowerCase();
+		return new Option(name.toLowerCase().includes(typed) ? name : without_accents(name), name);
+	}
+
+	async function load() {
+		const letters = first_letters();
+		// Pour les mêmes lettres, le navigateur reprend la réponse dans son cache
+		const names = letters.length < letters_needed ? [] : await fetch(url + letters).then(response => response.json());
+		// D'autres lettres ont pu être tapées avant la réponse
+		if (letters === first_letters()) {
+			list_element.replaceChildren(...names.map(to_option));
+		}
+	}
+
+	search_element.addEventListener('input', () => {
+		clearTimeout(timer);
+		// Un nom vient d'être choisi : recharger la liste la rouvrirait
+		if ([...list_element.options].some(option => option.value === search_element.value)) {
+			return;
+		}
+		// Chrome n'affiche pas une liste qui change moins de 50 ms après une frappe
+		timer = setTimeout(load, 100);
+	});
+}
+
 function main() {
 	html_element = document.querySelector('html');
 	header_player = document.getElementById('header-control');
@@ -172,11 +217,13 @@ function main() {
 	window.addEventListener('hashchange', fix_focus_on_search_box);
 	rotate_placeholder.run();
 	assistant();
+	suggest();
 }
 
-if ( (document.body) && (document.querySelector('cpu-controller')) ) {
-	main();
-} else {
+if (document.readyState === 'loading') {
+	// La page est encore en train d'arriver : le champ de recherche peut manquer
 	window.addEventListener('DOMContentLoaded', main);
+} else {
+	main();
 }
 
