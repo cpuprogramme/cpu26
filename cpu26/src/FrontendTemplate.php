@@ -99,7 +99,7 @@ class FrontendTemplate
 					echo "fond_orange";
 					break;
 				default:
-					if (str_starts_with(App::frontend()->context()->posts->cat_url,"Chroniques")) {
+					if (str_starts_with((string) App::frontend()->context()->posts->cat_url,"Chroniques")) {
 						echo "fond_jaune";
 					}
 			}

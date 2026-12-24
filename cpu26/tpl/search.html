@@ -73,17 +73,19 @@
 		<h2>{{tpl:lang Search}} <q>{{tpl:SysSearchString encode_html="1" string="%1$s"}}</q></h2>
 		<div>
 			<tpl:SysIf search_count="==0">
-				<p>{{tpl:SysSearchString encode_html="1" string="Your search for <q>%1$s</q> returned no result."}}</p>
+				<p>{{tpl:SysSearchString encode_html="1" string="Aucun résultat pour <q>%1$s</q>."}}</p>
 			</tpl:SysIf>
 			<tpl:SysIf search_count="==1">
-				<p>{{tpl:SysSearchString encode_html="1" string="Your search for <q>%1$s</q> returned <strong>%2$s</strong> result."}}</p>
+				<p>{{tpl:SysSearchString encode_html="1" string="<strong>%2$s</strong> résultat pour <q>%1$s</q>."}}</p>
 			</tpl:SysIf>
 			<tpl:SysIf search_count="&gt;1">
-				<p>{{tpl:SysSearchString encode_html="1" string="Your search for <q>%1$s</q> returned <strong>%2$s</strong> results."}}</p>
+				<p>{{tpl:SysSearchString encode_html="1" string="<strong>%2$s</strong> résultats pour <q>%1$s</q>."}}</p>
 			</tpl:SysIf>
 		</div>
 	</header>
 
+
+	{{tpl:CpuSearchSeries}}
 
 	<div class="content-inner">
 
