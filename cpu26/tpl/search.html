@@ -8,14 +8,14 @@
 </tpl:Block>
 <tpl:Block name="head-linkrel">
 	<link rel="contents" href="{{tpl:BlogArchiveURL}}" title="{{tpl:lang Archives}}" />
-	<tpl:SearchPagination>
+	<tpl:CPUSearchPagination>
 		<tpl:PaginationIf start="0">
 			<link rel="prev" title="Résultats précédents" href="{{tpl:PaginationURL offset="-1"}}" />
 		</tpl:PaginationIf>
 		<tpl:PaginationIf end="0">
 			<link rel="next" title="Résultats suivants" href="{{tpl:PaginationURL offset="+1"}}" />
 		</tpl:PaginationIf>
-	</tpl:SearchPagination>
+	</tpl:CPUSearchPagination>
 	<link rel="meta" type="application/xbel+xml" title="Blogroll" href="{{tpl:BlogrollXbelLink}}" />
 </tpl:Block>
 <tpl:Block name="body-tag">
@@ -53,11 +53,11 @@
 
 			<li class="spacer" aria-hidden="true"></li>
 
-			<tpl:SearchPagination>
+			<tpl:CPUSearchPagination>
 				<li class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
 					{{tpl:include src="_search-pagination.html"}}
 				</li>
-			</tpl:SearchPagination>
+			</tpl:CPUSearchPagination>
 		</ul>
 	</nav>
 
@@ -83,24 +83,24 @@
 			{{tpl:include src="_search_empty.html"}}
 		</tpl:SysIf>
 
-		<!-- # Balises SearchResults, SearchResultIf et SearchPagination : https://github.com/cpuprogramme/cpu-search -->
-		<tpl:SearchResults>
-			<tpl:SearchResultIf type="category">{{tpl:include src="_search-category.html"}}</tpl:SearchResultIf>
-			<tpl:SearchResultIf type="serie">{{tpl:include src="_search-serie.html"}}</tpl:SearchResultIf>
-			<tpl:SearchResultIf type="show">{{tpl:include src="_search-show.html"}}</tpl:SearchResultIf>
-			<tpl:SearchResultIf type="post">{{tpl:include src="_search-post.html"}}</tpl:SearchResultIf>
-			<tpl:SearchResultIf type="page">{{tpl:include src="_search-page.html"}}</tpl:SearchResultIf>
-			<tpl:SearchResultIf type="tag">{{tpl:include src="_search-tag.html"}}</tpl:SearchResultIf>
-		</tpl:SearchResults>
+		<!-- # Balises CPUSearchResults, CPUSearchResultIf et CPUSearchPagination : https://github.com/cpuprogramme/cpu-search -->
+		<tpl:CPUSearchResults>
+			<tpl:CPUSearchResultIf type="category">{{tpl:include src="_search-category.html"}}</tpl:CPUSearchResultIf>
+			<tpl:CPUSearchResultIf type="serie">{{tpl:include src="_search-serie.html"}}</tpl:CPUSearchResultIf>
+			<tpl:CPUSearchResultIf type="show">{{tpl:include src="_search-show.html"}}</tpl:CPUSearchResultIf>
+			<tpl:CPUSearchResultIf type="post">{{tpl:include src="_search-post.html"}}</tpl:CPUSearchResultIf>
+			<tpl:CPUSearchResultIf type="page">{{tpl:include src="_search-page.html"}}</tpl:CPUSearchResultIf>
+			<tpl:CPUSearchResultIf type="tag">{{tpl:include src="_search-tag.html"}}</tpl:CPUSearchResultIf>
+		</tpl:CPUSearchResults>
 
-		<tpl:SearchPagination>
+		<tpl:CPUSearchPagination>
 			<p class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
 				{{tpl:include src="_search-pagination.html"}}
 			</p>
-		</tpl:SearchPagination>
+		</tpl:CPUSearchPagination>
 
 		<!-- # Sans le plugin : recherche de Dotclear -->
-		<tpl:SysIf has_tag="!SearchResults">
+		<tpl:SysIf has_tag="!CPUSearchResults">
 			<tpl:Entries>
 				{{tpl:include src="_entry-short-player.html"}}
 				<tpl:EntriesFooter>

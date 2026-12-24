@@ -4,7 +4,7 @@
 		<!-- manque le lien sur l'illus -->
 		{{tpl:include src="_entry-illustration.html"}}
 		<div>
-			<a href="{{tpl:EntryURL}}<tpl:SysIf search_count="&gt;0">#<tpl:SearchResultIf in="comments">commentaires</tpl:SearchResultIf>:~:text={{tpl:SysSearchString string="%1$s"}}</tpl:SysIf>">
+			<a href="{{tpl:EntryURL}}<tpl:SysIf search_count="&gt;0">#<tpl:CPUSearchResultIf in="comments">commentaires</tpl:CPUSearchResultIf>:~:text={{tpl:SysSearchString string="%1$s"}}</tpl:SysIf>">
 				<h3 class="post-title">{{tpl:EntryTitle encode_html="1"}}</h3>
 
 				<p class="post-info">
@@ -17,9 +17,9 @@
 					</tpl:EntrySeries>
 				</p>
 
-				<tpl:SearchResultIf in="comments">
+				<tpl:CPUSearchResultIf in="comments">
 					<p class="post-info">Trouvé dans les commentaires</p>
-				</tpl:SearchResultIf>
+				</tpl:CPUSearchResultIf>
 
 				<tpl:EntryTags>
 					<tpl:TagsHeader>
