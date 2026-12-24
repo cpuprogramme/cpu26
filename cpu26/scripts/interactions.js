@@ -92,9 +92,12 @@ function issue57() {
 		out += `\n — ${li.innerText} : ${li.querySelector('a').href}`;
 	}
 
-	Array.from(
-		document.querySelector('.links [hreflang="xx-JS"]').closest('ul').querySelectorAll('li')
-	).forEach(each_li);
+	const source_link = document.querySelector('.links [hreflang="xx-JS"]');
+	// Le widget des liens n'est pas affiché partout : sans lui, ne pas interrompre main()
+	if (!source_link) {
+		return;
+	}
+	Array.from(source_link.closest('ul').querySelectorAll('li')).forEach(each_li);
 	out += `\nEt n'hésitez pas → https://${window.location.hostname}/pages/Prendre-contact-avec-nous`;
 	console.info(out);
 }

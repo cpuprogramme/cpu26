@@ -54,7 +54,8 @@ class FrontendTemplate
 			'    " AND post_type = \'post\' ".'.
 			'    " AND post_status = 1 ".'.
 			'    " AND blog_id = \'" . App::blog()->id . "\'" .'.
-			'	" AND meta_type = \'serie\' AND meta_id = \'".App::frontend()->context()->meta->meta_id."\' ;";'.
+			// Le nom de série est une saisie libre : à échapper (apostrophes, injection SQL)
+			'	" AND meta_type = \'serie\' AND meta_id = \'".App::db()->con()->escapeStr((string) App::frontend()->context()->meta->meta_id)."\' ;";'.
 			'$rs = App::db()->con()->select($sql);'.
 			'$_nb = $rs->f(0); ?>'.
 			$that->displayCounter(
@@ -99,7 +100,7 @@ class FrontendTemplate
 					echo "fond_orange";
 					break;
 				default:
-					if (str_starts_with(App::frontend()->context()->posts->cat_url,"Chroniques")) {
+					if (str_starts_with((string) App::frontend()->context()->posts->cat_url,"Chroniques")) {
 						echo "fond_jaune";
 					}
 			}
