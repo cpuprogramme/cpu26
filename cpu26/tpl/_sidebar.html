@@ -1,14 +1,7 @@
 <div class="sidebar" id="sidebar" role="complementary">
 	<tpl:IfWidgets type="nav">
 		<nav class="widgets blognav__widgets" id="blognav">
-			<div class="widget">
-				<form action="/" method="get" role="search">
-				<h3><label for="q" id="search">Chercher avec un mot</label></h3>
-					<fieldset>
-						<p id="searchbox"><input maxlength="255" name="q" id="q" value="" type="search" placeholder="Développement, matériel,…" /><button type="submit">ok</button></p>
-					</fieldset>
-				</form>
-			</div>
+			{{tpl:include src="_search-form.html"}}
 			{{tpl:Widgets type="nav"}}
 		</nav>
 	</tpl:IfWidgets>
