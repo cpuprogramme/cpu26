@@ -220,9 +220,10 @@ function main() {
 	suggest();
 }
 
-if ( (document.body) && (document.querySelector('cpu-controller')) ) {
-	main();
-} else {
+if (document.readyState === 'loading') {
+	// La page est encore en train d'arriver : le champ de recherche peut manquer
 	window.addEventListener('DOMContentLoaded', main);
+} else {
+	main();
 }
 
