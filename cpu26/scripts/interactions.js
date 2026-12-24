@@ -162,6 +162,29 @@ function assistant() {
 	});
 }
 
+function suggest_without_accents() {
+	// Chrome ne propose pas « Météo » à qui tape « meteo » : une étiquette sans accents le lui fait trouver
+	const search_element = document.getElementById('q');
+	if (!search_element.list) {
+		return;
+	}
+
+	function without_accents(text) {
+		return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, '\'').toLowerCase();
+	}
+
+	search_element.addEventListener('input', () => {
+		const typed = search_element.value.toLowerCase();
+		for (const option of search_element.list.options) {
+			const plain = without_accents(option.value);
+			const label = plain.includes(typed) && !option.value.toLowerCase().includes(typed) ? plain : '';
+			if (option.label !== label) {
+				option.label = label;
+			}
+		}
+	});
+}
+
 function main() {
 	html_element = document.querySelector('html');
 	header_player = document.getElementById('header-control');
@@ -172,6 +195,7 @@ function main() {
 	window.addEventListener('hashchange', fix_focus_on_search_box);
 	rotate_placeholder.run();
 	assistant();
+	suggest_without_accents();
 }
 
 if ( (document.body) && (document.querySelector('cpu-controller')) ) {

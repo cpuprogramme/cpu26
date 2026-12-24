@@ -7,7 +7,7 @@ Dotclear theme for radio show C.P.U. , from Berlin theme by Dotclear's team
 - Plugins for dotclear :
    - Series
    - plugin-dc-ondemiroir-audio-tag
-   - [cpu-search](https://github.com/cpuprogramme/cpu-search) (optional : without it, the search page falls back to Dotclear's own search)
+   - [cpu-search](https://github.com/cpuprogramme/cpu-search) (optional : without it, the search field makes no suggestions and the search page falls back to Dotclear's own search)
 
 # How to :
 
