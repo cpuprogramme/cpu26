@@ -1,0 +1,15 @@
+<tpl:PaginationIf start="0">
+	<a href="{{tpl:PaginationURL offset="-1"}}" class="prev">
+		<span aria-hidden="true">⇐ </span>
+		<span class="not-small">Résultats</span> précédents
+	</a>
+</tpl:PaginationIf>
+
+Page n°&nbsp;{{tpl:PaginationCurrent}}&nbsp;/&nbsp;{{tpl:PaginationCounter}}
+
+<tpl:PaginationIf end="0">
+	<a href="{{tpl:PaginationURL offset="+1"}}" class="next">
+		<span class="not-small">Résultats</span> suivants
+		<span aria-hidden="true"> ⇒</span>
+	</a>
+</tpl:PaginationIf>

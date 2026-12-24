@@ -8,19 +8,14 @@
 </tpl:Block>
 <tpl:Block name="head-linkrel">
 	<link rel="contents" href="{{tpl:BlogArchiveURL}}" title="{{tpl:lang Archives}}" />
-	<tpl:Entries no_content="1">
-		<tpl:EntriesHeader>
-			<tpl:Pagination>
-				<tpl:PaginationIf end="0">
-					<link rel="prev" title="{{tpl:lang previous entries}}" href="{{tpl:PaginationURL offset="1"}}" />
-				</tpl:PaginationIf>
-				<tpl:PaginationIf start="0">
-					<link rel="next" title="{{tpl:lang next entries}}" href="{{tpl:PaginationURL offset="-1"}}" />
-				</tpl:PaginationIf>
-			</tpl:Pagination>
-		</tpl:EntriesHeader>
-		<link rel="chapter" href="{{tpl:EntryURL}}" title="{{tpl:EntryTitle encode_html="1"}}" />
-	</tpl:Entries>
+	<tpl:SearchPagination>
+		<tpl:PaginationIf start="0">
+			<link rel="prev" title="Résultats précédents" href="{{tpl:PaginationURL offset="-1"}}" />
+		</tpl:PaginationIf>
+		<tpl:PaginationIf end="0">
+			<link rel="next" title="Résultats suivants" href="{{tpl:PaginationURL offset="+1"}}" />
+		</tpl:PaginationIf>
+	</tpl:SearchPagination>
 	<link rel="meta" type="application/xbel+xml" title="Blogroll" href="{{tpl:BlogrollXbelLink}}" />
 </tpl:Block>
 <tpl:Block name="body-tag">
@@ -58,14 +53,11 @@
 
 			<li class="spacer" aria-hidden="true"></li>
 
-			<tpl:SysIf search_count="&gt;0">
-				<tpl:Entries no_content="1" lastn="1">
-					<li class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
-						{{tpl:include src="_pagination.html"}}
-					</li>
-				</tpl:Entries>
-			</tpl:SysIf>
-			
+			<tpl:SearchPagination>
+				<li class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
+					{{tpl:include src="_search-pagination.html"}}
+				</li>
+			</tpl:SearchPagination>
 		</ul>
 	</nav>
 
@@ -85,24 +77,38 @@
 	</header>
 
 
-	{{tpl:CpuSearchSeries}}
-
 	<div class="content-inner">
 
 		<tpl:SysIf search_count="==0">
 			{{tpl:include src="_search_empty.html"}}
 		</tpl:SysIf>
 
-		<tpl:Entries>
-		
-			{{tpl:include src="_entry-short-player.html"}}
-			<tpl:EntriesFooter>
-				<tpl:Pagination>
+		<!-- # Balises SearchResults, SearchResultIf et SearchPagination : https://github.com/cpuprogramme/cpu-search -->
+		<tpl:SearchResults>
+			<tpl:SearchResultIf type="category">{{tpl:include src="_search-category.html"}}</tpl:SearchResultIf>
+			<tpl:SearchResultIf type="serie">{{tpl:include src="_search-serie.html"}}</tpl:SearchResultIf>
+			<tpl:SearchResultIf type="show">{{tpl:include src="_search-show.html"}}</tpl:SearchResultIf>
+			<tpl:SearchResultIf type="post">{{tpl:include src="_search-post.html"}}</tpl:SearchResultIf>
+			<tpl:SearchResultIf type="page">{{tpl:include src="_search-page.html"}}</tpl:SearchResultIf>
+			<tpl:SearchResultIf type="tag">{{tpl:include src="_search-tag.html"}}</tpl:SearchResultIf>
+		</tpl:SearchResults>
+
+		<tpl:SearchPagination>
+			<p class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
+				{{tpl:include src="_search-pagination.html"}}
+			</p>
+		</tpl:SearchPagination>
+
+		<!-- # Sans le plugin : recherche de Dotclear -->
+		<tpl:SysIf has_tag="!SearchResults">
+			<tpl:Entries>
+				{{tpl:include src="_entry-short-player.html"}}
+				<tpl:EntriesFooter>
 					<p class="pagination" aria-label="{{tpl:lang Pagination}}" role="navigation">
 						{{tpl:include src="_pagination.html"}}
 					</p>
-				</tpl:Pagination>
-			</tpl:EntriesFooter>
-		</tpl:Entries>
+				</tpl:EntriesFooter>
+			</tpl:Entries>
+		</tpl:SysIf>
 	</div> <!-- End #content-inner -->
 </tpl:Block>
